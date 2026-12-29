@@ -25,31 +25,20 @@ export default function Contact() {
   const handleSubmit = async (e) => {
     e.preventDefault()
 
-    // Si el honeypot está relleno, es un bot — rechazar silenciosamente
-    if (formData.honeypot) {
-      setFormData({ name: "", email: "", message: "", honeypot: "" })
-      return
-    }
-
     if (isSubmitting) return
 
     setIsSubmitting(true)
 
     try {
-      const response = await fetch("https://dicor-backend.onrender.com/api/contacto", {
+      const response = await fetch("/api/contacto", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-        }),
+        body: JSON.stringify(formData),
       })
 
       const data = await response.json()
 
       if (!response.ok) {
-        // El backend puede devolver mensajes de rate limiting
         toast.error(data.message || "Hubo un error al enviar el mensaje")
         return
       }
@@ -97,6 +86,7 @@ export default function Contact() {
                       type="text"
                       id="name"
                       name="name"
+                      maxLength={100}
                       value={formData.name}
                       onChange={handleChange}
                       required
@@ -115,6 +105,7 @@ export default function Contact() {
                       type="email"
                       id="email"
                       name="email"
+                      maxLength={200}
                       value={formData.email}
                       onChange={handleChange}
                       required
@@ -132,6 +123,7 @@ export default function Contact() {
                     <textarea
                       id="message"
                       name="message"
+                      maxLength={5000}
                       value={formData.message}
                       onChange={handleChange}
                       required

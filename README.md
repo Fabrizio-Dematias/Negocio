@@ -35,16 +35,25 @@ El sitio fue desarrollado con el objetivo de brindar una presencia digital moder
 - **React Helmet Async** — SEO y meta tags dinámicos por página
 
 ### Backend
-- **Node.js + Express** — servidor y API REST
-- **PostgreSQL (Supabase)** — base de datos para almacenamiento de consultas
-- **Nodemailer** — envío de notificaciones por email al recibir consultas
-- **CORS** — configuración de acceso entre frontend y backend
+- **Función serverless de Vercel** (`api/contacto.js`) — recibe el formulario de contacto
+- **Resend** — envío de las consultas por email (no se guardan en base de datos)
 
 ### Infraestructura
-- **Render** — hosting del backend
-- **Supabase** — base de datos PostgreSQL en la nube
+- **Vercel** — hosting del sitio y de la función
 - **Cloudinary** — almacenamiento y entrega de imágenes
 - **GitHub** — control de versiones
+
+### Variables de entorno (Vercel)
+
+| Variable | Uso |
+|---|---|
+| `RESEND_API_KEY` | Clave de la API de Resend |
+| `EMAIL_TO` | Casilla que recibe las consultas |
+| `EMAIL_FROM` | Opcional. Remitente, requiere un dominio verificado en Resend |
+
+Para probar el formulario en local usar `vercel dev` (`npm run dev` no ejecuta las funciones de `api/`).
+
+La carpeta `BDicor/` es el backend anterior (Express + PostgreSQL) y ya no lo usa el sitio.
 
 ---
 
