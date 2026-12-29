@@ -16,7 +16,7 @@ El sitio fue desarrollado con el objetivo de brindar una presencia digital moder
 
 ### Páginas
 
-- **Inicio** — presentación del negocio, propuesta de valor y carrusel de marcas distribuidoras
+- **Inicio** — presentación del negocio, propuesta de valor y grilla de marcas distribuidoras
 - **Nuestra Empresa** — historia, misión y valores de DICOR
 - **Productos** — catálogo completo con búsqueda y filtrado por categoría
 - **Contacto** — formulario de contacto con mapa de ubicación
@@ -60,11 +60,11 @@ La carpeta `BDicor/` es el backend anterior (Express + PostgreSQL) y ya no lo us
 ## ✨ Funcionalidades Destacadas
 
 - Catálogo de productos con búsqueda en tiempo real por nombre, código o categoría
-- Carrusel de marcas con scroll infinito y autoplay
+- Buscador desde el inicio y enlaces directos por categoría (`/productos?q=…`, `/productos?cat=…`)
 - Formulario de contacto con validación, protección honeypot y notificación por email
-- Animaciones de entrada en todas las secciones con `IntersectionObserver`
+- Paleta y tipografía (Manrope) definidas en `tailwind.config.js`; catálogo en `src/data/catalog.js`
 - Diseño completamente responsive (mobile, tablet, desktop)
-- SEO optimizado con meta tags en español por página
+- Datos estructurados (JSON-LD) y meta descripción en español
 - Navegación con indicador de página activa
 
 ---

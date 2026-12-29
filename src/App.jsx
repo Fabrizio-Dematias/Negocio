@@ -1,4 +1,8 @@
-import { Routes, Route } from "react-router-dom"
+import { useEffect } from "react"
+import { Routes, Route, useLocation } from "react-router-dom"
+import { ToastContainer } from "react-toastify"
+import { Helmet, HelmetProvider } from "react-helmet-async"
+import "react-toastify/dist/ReactToastify.css"
 import Home from "./pages/Home"
 import About from "./pages/About"
 import Contact from "./pages/Contact"
@@ -6,11 +10,16 @@ import Product from "./pages/Product"
 import Header from "./components/Header"
 import Footer from "./components/Footer"
 import WhatsAppButton from "./components/whatsappbuttom"
-import PageTransition from "./components/PageTransition"
-import "./styles/globals.css"
-import { ToastContainer } from "react-toastify"
-import "react-toastify/dist/ReactToastify.css"
-import { Helmet, HelmetProvider } from "react-helmet-async"
+
+function ScrollToTop() {
+    const { pathname } = useLocation()
+
+    useEffect(() => {
+        window.scrollTo({ top: 0, behavior: "instant" })
+    }, [pathname])
+
+    return null
+}
 
 function App() {
     return (
@@ -23,21 +32,20 @@ function App() {
                           "@type": "Organization",
                           "name": "DICOR Carbones",
                           "url": "https://www.dicorcarbones.com.ar",
-                          "logo": "https://www.dicorcarbones.com.ar/logo.png"
+                          "logo": "https://www.dicorcarbones.com.ar/img/Logo.png"
                         }
                     `}</script>
                 </Helmet>
 
+                <ScrollToTop />
                 <Header />
                 <main className="flex-grow">
-                    <PageTransition>
-                        <Routes>
-                            <Route path="/" element={<Home />} />
-                            <Route path="/productos" element={<Product />} />
-                            <Route path="/nosotros" element={<About />} />
-                            <Route path="/contacto" element={<Contact />} />
-                        </Routes>
-                    </PageTransition>
+                    <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/productos" element={<Product />} />
+                        <Route path="/nosotros" element={<About />} />
+                        <Route path="/contacto" element={<Contact />} />
+                    </Routes>
                 </main>
                 <Footer />
                 <WhatsAppButton />
