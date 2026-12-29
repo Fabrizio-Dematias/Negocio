@@ -97,7 +97,7 @@ export default function Products() {
                     </div>
 
                     {results.length > 0 ? (
-                        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                        <div key={selectedId ?? "busqueda"} className="fade-in grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                             {results.map((product) => (
                                 <ProductCard
                                     key={product.id}

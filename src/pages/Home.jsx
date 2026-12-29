@@ -1,6 +1,8 @@
 import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { ArrowRight, Search } from "lucide-react"
+import BrandCarousel from "../components/BrandCarousel"
+import Reveal from "../components/Reveal"
 import { allProducts, categories, products } from "../data/catalog"
 import { whatsappUrl } from "../data/contact"
 
@@ -85,7 +87,8 @@ const Home = () => {
                 </div>
             </form>
 
-            <section className="wrap flex flex-wrap gap-x-12 gap-y-8 py-16 sm:py-24">
+            <section className="wrap py-16 sm:py-24">
+              <Reveal className="flex flex-wrap gap-x-12 gap-y-8">
                 <div className="flex-[1_1_14rem]">
                     <h2 className="section-title mb-3">Categorías</h2>
                     <p className="mb-3 leading-relaxed text-muted">
@@ -100,9 +103,9 @@ const Home = () => {
                         <li key={category.id}>
                             <Link
                                 to={`/productos?cat=${category.id}`}
-                                className="flex items-center justify-between gap-4 py-4 font-semibold hover:text-brand"
+                                className="group flex items-center justify-between gap-4 py-4 font-semibold transition-colors hover:text-brand"
                             >
-                                <span>{category.name}</span>
+                                <span className="transition-transform group-hover:translate-x-1 motion-reduce:transform-none">{category.name}</span>
                                 <span className="whitespace-nowrap text-sm font-medium text-muted">
                                     {products[category.id].length} productos →
                                 </span>
@@ -110,33 +113,25 @@ const Home = () => {
                         </li>
                     ))}
                 </ul>
+              </Reveal>
             </section>
 
             <section className="border-y border-line bg-white">
                 <div className="wrap grid gap-10 py-14 md:grid-cols-3">
-                    {features.map((feature) => (
-                        <div key={feature.title} className="border-t-2 border-brand pt-4">
+                    {features.map((feature, index) => (
+                        <Reveal key={feature.title} delay={index * 120} className="border-t-2 border-brand pt-4">
                             <h2 className="mb-2 text-lg font-bold">{feature.title}</h2>
                             <p className="leading-relaxed text-muted">{feature.text}</p>
-                        </div>
+                        </Reveal>
                     ))}
                 </div>
             </section>
 
             <section className="wrap py-16">
-                <h2 className="section-title mb-6">Marcas con las que trabajamos</h2>
-                <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3 lg:grid-cols-6">
-                    {brands.map((brand) => (
-                        <li key={brand.name} className="flex h-24 items-center justify-center bg-white p-5">
-                            <img
-                                src={brand.logo}
-                                alt={brand.name}
-                                loading="lazy"
-                                className="max-h-full max-w-full object-contain"
-                            />
-                        </li>
-                    ))}
-                </ul>
+                <Reveal>
+                    <h2 className="section-title mb-6">Marcas con las que trabajamos</h2>
+                    <BrandCarousel brands={brands} />
+                </Reveal>
             </section>
         </>
     )

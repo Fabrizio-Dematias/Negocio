@@ -22,6 +22,8 @@ function ScrollToTop() {
 }
 
 function App() {
+    const { pathname } = useLocation()
+
     return (
         <HelmetProvider>
             <div className="min-h-screen flex flex-col">
@@ -40,12 +42,14 @@ function App() {
                 <ScrollToTop />
                 <Header />
                 <main className="flex-grow">
-                    <Routes>
-                        <Route path="/" element={<Home />} />
-                        <Route path="/productos" element={<Product />} />
-                        <Route path="/nosotros" element={<About />} />
-                        <Route path="/contacto" element={<Contact />} />
-                    </Routes>
+                    <div key={pathname} className="fade-in">
+                        <Routes>
+                            <Route path="/" element={<Home />} />
+                            <Route path="/productos" element={<Product />} />
+                            <Route path="/nosotros" element={<About />} />
+                            <Route path="/contacto" element={<Contact />} />
+                        </Routes>
+                    </div>
                 </main>
                 <Footer />
                 <WhatsAppButton />

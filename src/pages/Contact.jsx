@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Mail, Phone, MapPin } from "lucide-react"
 import { toast } from "react-toastify"
+import Reveal from "../components/Reveal"
 import { EMAIL, HOURS, PHONE, PHONE_LINK } from "../data/contact"
 
 export default function Contact() {
@@ -70,7 +71,7 @@ export default function Contact() {
       <h1 className="page-title mb-10">Hablemos de tu repuesto.</h1>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="card p-6 sm:p-8">
+        <Reveal className="card p-6 sm:p-8">
           <h2 className="mb-6 text-xl font-bold">Envianos un mensaje</h2>
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Honeypot - invisible para humanos, los bots lo rellenan */}
@@ -97,9 +98,9 @@ export default function Contact() {
               {isSubmitting ? "Enviando..." : "Enviar mensaje"}
             </button>
           </form>
-        </div>
+        </Reveal>
 
-        <div className="flex flex-col gap-6">
+        <Reveal delay={150} className="flex flex-col gap-6">
           <ul className="card divide-y divide-line px-6">
             {info.map((item) => (
               <li key={item.title} className="flex gap-4 py-5">
@@ -123,7 +124,7 @@ export default function Contact() {
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
-        </div>
+        </Reveal>
       </div>
     </div>
   )

@@ -22,6 +22,73 @@
   }
 }
 
+/* Carrusel de marcas */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+
+.marquee-list {
+  display: flex;
+}
+
+@media (hover: hover) {
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Entrada de cada página y de la grilla de productos */
+.fade-in {
+  animation: fade-in 0.45s ease-out both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee-track {
+    width: auto;
+    animation: none;
+  }
+
+  .marquee-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1rem;
+  }
+
+  .marquee-list[aria-hidden="true"] {
+    display: none;
+  }
+}
+
 @layer components {
   .wrap {
     @apply mx-auto w-full max-w-6xl px-5 sm:px-6;
@@ -40,7 +107,7 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-md bg-brand px-6 py-3.5 font-bold text-white transition-colors hover:bg-brand-dark;
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-brand px-6 py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-md motion-reduce:transform-none;
   }
 
   .field {

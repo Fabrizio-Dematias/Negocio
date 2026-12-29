@@ -6,7 +6,7 @@ const ProductCard = ({ name, code, imageUrl, category }) => {
     const message = `Hola! Me interesa solicitar cotización para productos de la categoría: ${category}. Producto específico: ${name} (Código: ${code})`
 
     return (
-        <article className="card flex flex-col p-4 transition-colors hover:border-brand">
+        <article className="card group flex flex-col p-4 transition duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-lg motion-reduce:transform-none">
             <div className="flex aspect-[4/3] items-center justify-center overflow-hidden p-2">
                 {imageFailed ? (
                     <span className="text-sm text-muted">Imagen no disponible</span>
@@ -16,7 +16,7 @@ const ProductCard = ({ name, code, imageUrl, category }) => {
                         alt={name}
                         loading="lazy"
                         onError={() => setImageFailed(true)}
-                        className="h-full w-full object-contain"
+                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
                     />
                 )}
             </div>

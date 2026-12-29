@@ -1,4 +1,5 @@
 import { Award, CheckCircle, Headphones, TrendingUp, Truck, Users } from "lucide-react"
+import Reveal from "../components/Reveal"
 
 const story = [
     {
@@ -40,16 +41,16 @@ const About = () => (
         </section>
 
         <section className="wrap grid gap-6 pb-16 md:grid-cols-2">
-            {story.map((item) => (
-                <div key={item.title} className="card border-t-2 border-t-brand p-6 sm:p-8">
+            {story.map((item, index) => (
+                <Reveal key={item.title} delay={index * 120} className="card border-t-2 border-t-brand p-6 sm:p-8">
                     <h2 className="mb-3 text-xl font-bold">{item.title}</h2>
                     <p className="leading-relaxed text-muted">{item.text}</p>
-                </div>
+                </Reveal>
             ))}
         </section>
 
         <section className="border-y border-line bg-white">
-            <div className="wrap flex flex-wrap gap-x-12 gap-y-8 py-16">
+            <Reveal className="wrap flex flex-wrap gap-x-12 gap-y-8 py-16">
                 <h2 className="section-title flex-[1_1_14rem]">Lo que ofrecemos</h2>
                 <dl className="flex-[999_1_32rem] divide-y divide-line border-y border-line">
                     {offers.map((offer) => (
@@ -59,16 +60,20 @@ const About = () => (
                         </div>
                     ))}
                 </dl>
-            </div>
+            </Reveal>
         </section>
 
         <section className="wrap py-16">
             <h2 className="section-title mb-8">¿Por qué elegirnos?</h2>
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {reasons.map((reason) => (
-                    <li key={reason.text} className="card flex items-start gap-3 p-5">
-                        <reason.icon className="mt-0.5 shrink-0 text-brand" size={20} aria-hidden="true" />
-                        <span className="leading-relaxed text-muted">{reason.text}</span>
+                {reasons.map((reason, index) => (
+                    <li key={reason.text} className="flex">
+                        <Reveal delay={(index % 3) * 100} className="flex w-full">
+                            <div className="card flex w-full items-start gap-3 p-5 transition hover:-translate-y-1 hover:border-brand hover:shadow-md motion-reduce:transform-none">
+                                <reason.icon className="mt-0.5 shrink-0 text-brand" size={20} aria-hidden="true" />
+                                <span className="leading-relaxed text-muted">{reason.text}</span>
+                            </div>
+                        </Reveal>
                     </li>
                 ))}
             </ul>
