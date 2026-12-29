@@ -53,8 +53,6 @@ El sitio fue desarrollado con el objetivo de brindar una presencia digital moder
 
 Para probar el formulario en local usar `vercel dev` (`npm run dev` no ejecuta las funciones de `api/`).
 
-La carpeta `BDicor/` es el backend anterior (Express + PostgreSQL) y ya no lo usa el sitio.
-
 ---
 
 ## ✨ Funcionalidades Destacadas
